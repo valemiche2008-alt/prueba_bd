@@ -1,0 +1,69 @@
+CREATE TABLE riwi_city(
+id SERIAL PRIMARY KEY,
+nombre varchar(50)
+);
+
+select *
+from riwi_client
+
+CREATE TABLE riwi_client(
+id SERIAL PRIMARY KEY,
+nombre varchar(50),
+id_riwi_city INTEGER,
+FOREIGN KEY (id_riwi_city)
+REFERENCES riwi_city(id)
+);
+
+CREATE TABLE riwi_Technician(
+id SERIAL PRIMARY KEY,
+nombre varchar(50)
+);
+
+CREATE TABLE riwi_Branch(
+id SERIAL PRIMARY KEY,
+nombre varchar(50),
+id_riwi_client INTEGER,
+FOREIGN KEY (id_riwi_client)
+REFERENCES riwi_client(id)
+);
+
+CREATE TABLE riwi_Equipment_Categories(
+id SERIAL PRIMARY KEY,
+nombre varchar(50)
+);
+
+CREATE TABLE riwi_Equipment(
+id SERIAL PRIMARY KEY,
+nombre varchar(50),
+id_riwi_Equipment_Categories INTEGER,
+FOREIGN KEY (id_riwi_Equipment_Categories)
+REFERENCES riwi_Equipment_Categories(id)
+);
+
+CREATE TABLE riwi_Service_Types(
+id SERIAL PRIMARY KEY,
+nombre varchar(50)
+);
+
+CREATE TABLE riwi_Work_Orders(
+id SERIAL PRIMARY KEY,
+nombre varchar(50),
+id_riwi_client INTEGER REFERENCES riwi_client(id),
+
+id_riwi_technician INTEGER REFERENCES riwi_technician(id),
+
+id_riwi_equipment INTEGER REFERENCES riwi_equipment(id),
+
+id_riwi_service_type INTEGER REFERENCES riwi_service_type(id),
+
+service_data DATE,
+hours INTEGER ,
+cost INIT,
+);
+
+client_id | branch_id | technician_id | equipment_id | service_type_id | service_date | hours | cost |
+select *
+from riwi_client
+
+DROP TABLE riwi_Technician;
+
